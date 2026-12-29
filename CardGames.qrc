@@ -1,0 +1,6 @@
+<RCC>
+  <qresource prefix="/">
+    <file>icons/edit-redo.svg</file>
+    <file>icons/edit-undo.svg</file>
+  </qresource>
+</RCC>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="ISO-8859-1" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 20010904//EN"
+  "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd">
+<svg xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="64" height="64">
+  <title>edit-undo</title>
+  <desc>edit undo</desc>
+  <path
+    style="stroke:#444;stroke-width:1;fill:#48c"
+    d="
+      M 12,44
+      m 24,0
+      h -24
+      v -24
+      l 8,8
+      c 24,-24 48,-8 32,16
+      l -4,-4
+      c 8,-8 4,-24 -20,-4
+      z"
+    />
+  <!-- for debugging
+  <path
+    style="stroke:#000000;fill:none"
+    d="M 0,0
+      h 64
+      v 64
+      h -64
+      Z"/> -->
+</svg>
