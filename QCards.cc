@@ -76,7 +76,9 @@ QRectF paint(
       const QString qSuit = QString::fromUtf8(glyphSuits[suit]);
       QFont qFont = qPainter_.font();
       qFont.setPixelSize(sizeFont);
-      qPainter.setFont(qFont);
+      QFont qFontSuits = QFont("Arial");
+      qFontSuits.setWeight(QFont::Normal);
+      qFontSuits.setPixelSize(1.5 * sizeFont);
       qPainter.setPen(suit & Cards::Black ? qColorBlack : qColorRed);
       const qreal wTxt = sizeFont, wTxt_2 = wTxt / 2;
       const qreal hTxt = sizeFont, hTxt_2 = hTxt / 2;
@@ -85,16 +87,14 @@ QRectF paint(
       const qreal yTxtS = yTxtV - hTxt;
       for (int iX = -1; iX <= 1; iX += 2) {
         for (int iY = -1; iY <= 1; iY += 2) {
-          qFont.setPixelSize(sizeFont);
           qPainter.setFont(qFont);
           qPainter.drawText(
             QRect(iX * xTxt - wTxt_2, iY * yTxtV - hTxt_2, wTxt, hTxt),
-            Qt::AlignCenter, qValue);
-          qFont.setPixelSize(1.5 * sizeFont);
-          qPainter.setFont(qFont);
+            Qt::AlignCenter | Qt::TextDontClip, qValue);
+          qPainter.setFont(qFontSuits);
           qPainter.drawText(
             QRect(iX * xTxt - hTxt_2, iY * yTxtS - hTxt_2, wTxt, hTxt),
-            Qt::AlignCenter, qSuit);
+            Qt::AlignCenter | Qt::TextDontClip, qSuit);
         }
       }
       // picture in the center
@@ -207,10 +207,10 @@ QRectF paint(
 #undef INIT
         };
         const Image &image = images[value];
-        qFont.setPixelSize(sizeFont * image.scale);
+        qFontSuits.setPixelSize(sizeFont * image.scale);
         const qreal wTxt = sizeFont * image.scale, wTxt_2 = wTxt / 2;
         const qreal hTxt = sizeFont * image.scale, hTxt_2 = hTxt / 2;
-        qPainter.setFont(qFont);
+        qPainter.setFont(qFontSuits);
         for (size_t i = 0; i < image.n; ++i) {
           const Point &pt = image.pts[i];
           qPainter.drawText(
@@ -224,10 +224,10 @@ QRectF paint(
           "\xe2\x99\x94"  // "\xe2\x99\x9b"
         };
         const qreal sizeFont = QCards::sizeFont * 4;
-        qFont.setPixelSize(sizeFont);
+        qFontSuits.setPixelSize(sizeFont);
         const qreal wTxt = sizeFont, wTxt_2 = wTxt / 2;
         const qreal hTxt = sizeFont, hTxt_2 = hTxt / 2;
-        qPainter.setFont(qFont);
+        qPainter.setFont(qFontSuits);
         qPainter.drawText(
           QRectF(-wTxt_2, -hTxt_2, wTxt, hTxt),
           Qt::AlignCenter, QString::fromUtf8(glyphs[value - Cards::Jack]));
