@@ -99,3 +99,14 @@ cpack_add_component(applications
 cpack_ifw_configure_component(applications
   VERSION "${PROJECT_VERSION}"
   SCRIPT "${CMAKE_BINARY_DIR}/installscript.qs")
+
+# custom target for deploy in VS
+
+if(CMAKE_BUILD_TYPE STREQUAL "Release")
+  add_custom_target(CardGamesDeploy
+    COMMAND "${CMAKE_CPACK_COMMAND}" -C "$<CONFIG>" --config "${CMAKE_BINARY_DIR}/CPackConfig.cmake"
+    DEPENDS FreeCell Klondike Spider Spiderette
+    WORKING_DIRECTORY "${CMAKE_BINARY_DIR}"
+    COMMENT "CardGames (Deploy $<CONFIG>)..."
+    VERBATIM)
+endif()
