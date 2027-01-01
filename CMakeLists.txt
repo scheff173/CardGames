@@ -91,6 +91,32 @@ set(CPACK_IFW_ROOT "D:/Qt6/Tools/QtInstallerFramework/4.11")
 set(CPACK_IFW_PACKAGE_TITLE "Card Games Setup")
 set(CPACK_IFW_PACKAGE_START_MENU_DIRECTORY "Card Games")
 
+file(WRITE "${CMAKE_BINARY_DIR}/controlscript.qs" [[
+function Controller()
+{
+}
+
+Controller.prototype.TargetDirectoryPageCallback = function()
+{
+  var page = gui.currentPageWidget();
+  if (page == null) return;
+  // function to remove existing installation
+  var purgeExisting = function() {
+    var dir = page.TargetDirectoryLineEdit.text;
+    var maintenanceTool = dir + "/maintenancetool.exe";
+    if (installer.fileExists(maintenanceTool)) {
+      console.log("Remove existing installation from " + dir);
+      installer.execute(maintenanceTool, ["--confirm-command", "purge"]);
+    }
+  };
+  // check immediately  
+  purgeExisting();
+  // check input of user
+  page.TargetDirectoryLineEdit.textChanged.connect(purgeExisting);
+}
+]])
+set(CPACK_IFW_PACKAGE_CONTROL_SCRIPT "${CMAKE_BINARY_DIR}/controlscript.qs")
+
 include(CPack)
 include(CPackIFW)
 
