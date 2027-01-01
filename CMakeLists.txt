@@ -15,6 +15,9 @@ qt_standard_project_setup()
 
 include_directories("${CMAKE_SOURCE_DIR}")
 
+list(APPEND CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/cmake")
+include(AppIcon)
+
 # SHARED LIBRARY
 
 file(GLOB headers CONFIGURE_DEPENDS *.h)

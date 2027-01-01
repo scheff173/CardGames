@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="iso-8859-1" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 20010904//EN"
+  "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd">
+<svg xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  viewBox="0 0 64 64" width="512" height="512">
+  <title>Spider</title>
+  <desc>application icon for Spider</desc>
+  <rect id="Card"
+    x="8" y="1" width="48" height="62"
+    rx="8" fill="#ffffe0" stroke="#000000" stroke-width="1"/>
+  <g id="Spider"
+     fill="#404040" stroke="#404040" stroke-linecap="round"
+     transform="translate(0, 0)">
+    <path id="Body"
+      d="M 32 16
+        c 4 0 10 12 4 16
+        c 2 2 2 12 -4 12
+        c -6  0 -6 -12 -4 -12
+        c -6 -4 0 -16 4 -16
+        z"/>
+    <!-- legs (right side) -->
+    <g id="LegsRight">
+      <path id="Leg1"
+        d="M 34 33
+         l 6 -4
+         q 4 -8 0 -16
+         l -2 -6
+         l 4 6
+         q 4 8.5 0 17
+         l -6 4
+         z"/>
+      <path id="Leg2"
+        d="M 36 35
+         l 8 -2
+         q 6 -4 8 -16
+         q 2 9 -7 17.75
+         l -10 2
+         z"/>
+      <path id="Leg3"
+        d="M 35 37
+         l 7 2
+         q 8 4 8 16
+         q -1 -10 -8 -14
+         l -7 -2.5
+         z"/>
+      <path id="Leg4"
+        d="M 35 39
+         l 6 4
+         q 6 8 4 18
+         q 0 -8 -5 -16.5
+         l -6 -4
+         z"/>
+      <path id="Palp"
+        d="M 33 43
+          l 2 4
+          v 3
+          c 0 2 2 2 2 0
+          v -3.5
+          l -2 -4
+          z"/>
+   </g>
+   <g id="LegsLeft">
+     <use xlink:href="#LegsRight" transform="translate(64, 0) scale(-1, 1)"/>  
+   </g>
+  </g>
+</svg>
